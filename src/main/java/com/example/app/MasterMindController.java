@@ -34,20 +34,31 @@ public class MasterMindController {
         model.addAttribute("formInfo", new FormInfo());
         model.addAttribute("listaIntentos", masterMindService.masterMind.getListaIntentos());
         model.addAttribute("estadoJuego", masterMindService.masterMind.getEstadoJuego());
-        return "juegoView";
+
+        model.addAttribute("intentosRestantes", 
+            masterMindService.masterMind.getMaxIntentos() - 
+            masterMindService.masterMind.getListaIntentos().size()); 
+
+        model.addAttribute("numeroSecreto", masterMindService.masterMind.getNumeroSecreto()); //NUMERO SECRETO
+        return "juegoView"; 
     }
 
     @PostMapping("/juego")
     public String newTry(@ModelAttribute FormInfo formInfo, Model model) {
         String error = masterMindService.comprobarIntento(formInfo.getIntento());
         if (error != null) {
+            System.out.println("Ha habido un error");
             model.addAttribute("formInfo", new FormInfo());
-            model.addAttribute("error", error);
+            model.addAttribute("error"  , error);
             model.addAttribute("listaIntentos", masterMindService.masterMind.getListaIntentos());
             model.addAttribute("estadoJuego", masterMindService.masterMind.getEstadoJuego());
+
             model.addAttribute("intentosRestantes", 
-                masterMindService.masterMind.getMaxIntentos() - 
-                masterMindService.masterMind.getListaIntentos().size());
+            masterMindService.masterMind.getMaxIntentos() - 
+            masterMindService.masterMind.getListaIntentos().size()); 
+
+            model.addAttribute("numeroSecreto", masterMindService.masterMind.getNumeroSecreto()); //NUMERO SECRETO
+
             return "juegoView";
         }
         return "redirect:/juego";

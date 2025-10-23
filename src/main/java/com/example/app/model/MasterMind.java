@@ -9,7 +9,7 @@ public class MasterMind {
     public static final int TAM_NUMERO = 4;
     public static final int MAX_INTENTOS = 10;
 
-    // Campos que usaremos para la tarea
+    // Variables que usaremos para la tarea
     private int maxIntentos;
     private int numDigitos;
 

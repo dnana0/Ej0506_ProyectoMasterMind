@@ -15,16 +15,15 @@ public class MasterMindService {
 
     public MasterMind masterMind;
 
-    public void nuevoJuego() {
+    public void nuevoJuego() { // Nueva Partida
         masterMind = new MasterMind();
         do {
             masterMind.setNumeroSecreto(cadenaAlAzar(MasterMind.TAM_NUMERO));
         } while (cadenaConDuplicados(masterMind.getNumeroSecreto()));
         masterMind.getListaIntentos().clear();
         masterMind.setEstadoJuego(EstadoJuego.JUGANDO);
-        System.out.println("=====> Num secreto: " + masterMind.getNumeroSecreto()); // solo para testing
+        System.out.println("numero: " + masterMind.getNumeroSecreto());
     }
-
 
 
 
@@ -59,7 +58,7 @@ public class MasterMindService {
     if (cadenaConDuplicados(intento)) return "Digitos duplicados";
     if (intento.length() != masterMind.getNumDigitos()) return "Longitud incorrecta";
     for (Intento i : masterMind.getListaIntentos()) {
-        if (i.getCombinacion().equals(intento)) return "Ya has usado ese numer";
+        if (i.getCombinacion().equals(intento)) return "Ya has usado ese numero";
     }
 
     int bienColocados = 0, malColocados = 0;
@@ -82,8 +81,6 @@ public class MasterMindService {
     return null; 
     }
     
-
-
 
 
 
@@ -125,6 +122,6 @@ public class MasterMindService {
     masterMind.getListaIntentos().clear();
     masterMind.setEstadoJuego(EstadoJuego.JUGANDO);
 
-    System.out.println("=====> Número secreto: " + numero);
+    System.out.println("Número secreto: " + numero);
 }
 }
